@@ -24,7 +24,7 @@ jobs:
           ls -l rust-map.glb
           test "$(stat -c%s rust-map.glb)" -gt 500000
         env:
-          GLB_URL: https://filebin.net/rust-map-1797289254/rust-map10.glb
+          GLB_URL: https://filebin.net/rust-map-1797289254/rust-map11.glb
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
