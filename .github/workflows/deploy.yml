@@ -1,0 +1,33 @@
+name: Deploy map preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the map model
+        run: |
+          curl -fsSL "$GLB_URL" -o rust-map.glb
+          ls -l rust-map.glb
+          test "$(stat -c%s rust-map.glb)" -gt 500000
+        env:
+          GLB_URL: https://tmpfiles.org/dl/wYAZCigfvSA7/rust-map.glb
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
