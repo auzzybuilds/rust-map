@@ -76,19 +76,19 @@ scene.add(sun);
 scene.add(new THREE.HemisphereLight(0xa8c8e8, 0x6b5940, 1.15));
 
 const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.5, 2000);
-camera.position.set(30, 11, 48);
+camera.position.set(44, 16, 72);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
-controls.target.set(2, 15, -6);
+controls.target.set(2, 21, -6);
 controls.maxDistance = 420;
 controls.minDistance = 4;
 controls.maxPolarAngle = Math.PI * 0.495;
 controls.zoomSpeed = 0.9;
 
 const views = {
-  tower: { pos: [30, 11, 48], target: [2, 15, -6] },
+  tower: { pos: [44, 16, 72], target: [2, 21, -6] },
   overview: { pos: [78, 60, 132], target: [0, 4, 0] },
   comms: { pos: [18, 13, -34], target: [52, 10, -84] },
   wall: { pos: [-34, 6, 64], target: [-52, 5, 30] },
