@@ -24,7 +24,7 @@ jobs:
           ls -l rust-map.glb
           test "$(stat -c%s rust-map.glb)" -gt 500000
         env:
-          GLB_URL: https://pomf2.lain.la/f/1jc8xcx2.glb
+          GLB_URL: https://pomf2.lain.la/f/ee8z0qnu.glb
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
