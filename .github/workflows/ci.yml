@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check preview page structure
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          readme = Path("README.md").read_text(encoding="utf-8")
+          required = [
+              "<title>Rust - map preview</title>",
+              "importmap",
+              'id="app"',
+              'data-v="tower"',
+              'data-v="overview"',
+              'data-v="top"',
+              "rust-map.glb",
+          ]
+          missing = [item for item in required if item not in html]
+          if missing:
+              print("index.html missing expected content:", missing)
+              sys.exit(1)
+
+          urls = sorted(set(re.findall(r"https?://[^\s)>`]+", readme)))
+          urls = [url.rstrip(".,;") for url in urls]
+          failed = []
+          for url in urls:
+              result = subprocess.run(
+                  ["curl", "-sS", "-L", "-o", "/dev/null", "-w", "%{http_code}",
+                   "--max-time", "30", "--retry", "2", "--retry-delay", "2", url],
+                  capture_output=True, text=True,
+              )
+              code = result.stdout.strip()
+              print(code, url)
+              if code != "200":
+                  failed.append((url, code))
+          if failed:
+              print("Broken README links:", failed)
+              sys.exit(1)
+          print("Preview structure looks good; all README links returned 200")
+          PY
