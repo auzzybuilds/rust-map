@@ -38,8 +38,15 @@ jobs:
               print("index.html missing expected content:", missing)
               sys.exit(1)
 
-          urls = sorted(set(re.findall(r"https?://[^\s)>`]+", readme)))
-          urls = [url.rstrip(".,;") for url in urls]
+          # Only check real markdown link targets and autolinks, not URLs
+          # shown inside code blocks or shell comments.
+          pairs = re.findall(r"\]\((https?://[^)\s]+)\)|<(https?://[^>\s]+)>", readme)
+          urls = sorted({a or b for a, b in pairs})
+          urls = [url.rstrip(".,;\"'") for url in urls]
+          urls = [
+              url for url in urls
+              if not re.match(r"https?://(localhost|127\.0\.0\.1)(:|/|$)", url)
+          ]
           failed = []
           for url in urls:
               result = subprocess.run(
