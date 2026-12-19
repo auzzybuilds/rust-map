@@ -25,7 +25,7 @@ jobs:
           html = Path("index.html").read_text(encoding="utf-8")
           readme = Path("README.md").read_text(encoding="utf-8")
           required = [
-              "<title>Rust - map preview</title>",
+              "<title>rust-map — 3D valley preview</title>",
               "importmap",
               'id="app"',
               'data-v="tower"',
