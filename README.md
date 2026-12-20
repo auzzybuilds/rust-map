@@ -1,12 +1,12 @@
 # rust-map — 3D valley preview
 
-[![CI](https://github.com/auzzybuilds/rust-map/actions/workflows/ci.yml/badge.svg)](https://github.com/auzzybuilds/rust-map/actions/workflows/ci.yml)
+[![CI](https://github.com/verkstaddev/rust-map/actions/workflows/ci.yml/badge.svg)](https://github.com/verkstaddev/rust-map/actions/workflows/ci.yml)
 ![Three.js](https://img.shields.io/badge/Three.js-0.160-000000?logo=three.js&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
 **An interactive 3D preview of a rust-tone rocky valley map, rendered in the browser with Three.js and WebGL.** The map is one GLB model; the page adds a sky shader, sun shadows, orbit camera controls and five preset viewpoints.
 
-**Live preview:** <https://auzzybuilds.github.io/rust-map/>
+**Live preview:** <https://verkstaddev.github.io/rust-map/>
 
 ## Controls
 
